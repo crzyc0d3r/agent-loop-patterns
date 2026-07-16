@@ -1,0 +1,5 @@
+# Pure standard library -- no third-party dependencies required to run the
+# demos in agent_loops/ or examples/demo_all.py.
+#
+# Optional, only needed to run the test suite:
+pytest>=7.0
