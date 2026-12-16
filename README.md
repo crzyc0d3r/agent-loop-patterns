@@ -1,10 +1,6 @@
-# Agent Loop Patterns
+# Four agent loop patterns
 
-Four small, runnable reference implementations of the control-flow patterns
-that show up again and again when you wrap an LLM in a loop: **turn-based**,
-**goal-based**, **time-based**, and **proactive**. Each pattern answers the
-same two questions differently: *what starts a run*, and *what decides the
-work is done*.
+Compare four agent loops by following what starts each run and what ends it. The examples cover **turn-based**, **goal-based**, **time-based** and **proactive** execution.
 
 The point of this repo isn't the (deliberately trivial, stubbed) "agent"
 work each loop performs — it's the four control-flow shapes themselves,
@@ -55,38 +51,7 @@ agent-loop-patterns/
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    subgraph T["1. Turn-based"]
-        T1[User prompt] --> T2[Gather context]
-        T2 --> T3[Act]
-        T3 --> T4[Self-check]
-        T4 --> T5{Human reads output}
-        T5 -->|writes next prompt| T1
-    end
-
-    subgraph G["2. Goal-based"]
-        G1[Goal + budget] --> G2[Worker step]
-        G2 --> G3{Evaluator: goal met?}
-        G3 -->|no, budget remains| G2
-        G3 -->|yes| G4[Done]
-        G3 -->|budget exhausted| G4
-    end
-
-    subgraph Ti["3. Time-based"]
-        Ti1((Clock tick)) --> Ti2[Run fixed prompt]
-        Ti2 --> Ti3[Wait interval]
-        Ti3 --> Ti1
-    end
-
-    subgraph P["4. Proactive"]
-        P1[Event arrives] --> P2[Triage agent]
-        P2 --> P3[Fix agent]
-        P3 --> P4{Adversarial reviewer}
-        P4 -->|reject| P3
-        P4 -->|approve| P5[Task closes]
-    end
-```
+![Four agent loop patterns · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
